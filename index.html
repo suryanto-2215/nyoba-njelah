@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffe6ec 0%, #ffb3c6 50%, #ff8a9e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Efek floating hearts di background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 70px 70px 70px 70px;
+            padding: 45px 40px 35px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15), 
+                        0 0 0 3px rgba(255, 255, 255, 0.6) inset;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: 0.3s;
+        }
+
+        /* Stiker / Emoji besar di atas */
+        .sticker {
+            font-size: 4.5rem;
+            margin-bottom: 5px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #b3415a;
+            text-shadow: 3px 3px 0 #ffccd5, 0 6px 20px rgba(255, 100, 130, 0.2);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .sub-sticker {
+            font-size: 2rem;
+            display: block;
+            margin-top: -5px;
+        }
+
+        .question-box {
+            background: rgba(255, 220, 230, 0.5);
+            padding: 18px 25px;
+            border-radius: 100px;
+            display: inline-block;
+            margin: 15px 0 25px;
+            border: 2px dashed #f28b9e;
+            backdrop-filter: blur(4px);
+        }
+
+        .question-box span {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #4f2631;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            margin: 20px 0 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 16px 50px;
+            font-size: 2rem;
+            font-weight: 800;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12);
+            letter-spacing: 2px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-yes {
+            background: #ff6b81;
+            color: white;
+            border-bottom: 4px solid #b3415a;
+        }
+        .btn-yes:hover {
+            transform: scale(1.05) rotate(-2deg);
+            background: #ff526b;
+        }
+
+        .btn-no {
+            background: #a8b5c5;
+            color: white;
+            border-bottom: 4px solid #6b7a8a;
+            position: relative;
+        }
+        .btn-no:hover {
+            background: #8fa0b3;
+        }
+
+        /* Kotak pesan yang lebih hidup */
+        .message-box {
+            margin-top: 20px;
+            padding: 20px 15px;
+            background: rgba(255, 240, 245, 0.7);
+            border-radius: 50px;
+            border: 3px dashed #f28b9e;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #5f2c3a;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.4s ease;
+            backdrop-filter: blur(5px);
+            line-height: 1.6;
+            flex-direction: column;
+        }
+
+        .message-box .big-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #8a5b67;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .footer span {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 4px 14px;
+            border-radius: 30px;
+        }
+
+        /* Efek konfeti saat YES */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 30px 18px; }
+            h1 { font-size: 2.2rem; }
+            .sticker { font-size: 3.5rem; }
+            .question-box span { font-size: 1.3rem; }
+            .btn { font-size: 1.5rem; padding: 14px 30px; gap: 6px; }
+            .message-box { font-size: 1.2rem; min-height: 75px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<!-- AUDIO (dari URL kamu) -->
+<audio id="bgMusic" src="https://www.image2url.com/r2/default/audio/1786237649586-4159f828-5717-42dd-988e-52c7e1821d8a.mp3" preload="auto"></audio>
+
+<div class="container">
+    <!-- Stiker atas -->
+    <span class="sticker" id="mainSticker">🥺</span>
+
+    <h1>HI CRUSH!</h1>
+    <span class="sub-sticker">💘</span>
+
+    <div class="question-box">
+        <span>💖 do you like me? 💖</span>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-yes" id="btnYes">😍 Yes</button>
+        <button class="btn btn-no" id="btnNo">🙄 No</button>
+    </div>
+
+    <div class="message-box" id="messageDisplay">
+        <span class="big-emoji">👀</span>
+        <span>Click one button...</span>
+    </div>
+
+    <div class="footer">
+        <span>❤️ 𝕄𝕒𝕕𝕖 𝕨𝕚𝕥𝕙 𝕝𝕠𝕧𝕖 𝕓𝕪 𝔸𝕟𝕠𝕟𝕪𝕞𝕠𝕦𝕤 ❤️</span>
+    </div>
+</div>
+
+<script>
+    // === FLOATING HEARTS ===
+    (function createHearts() {
+        const container = document.getElementById('heartsContainer');
+        const emojis = ['❤️', '💕', '💗', '💖', '🌸', '✨'];
+        for (let i = 0; i < 18; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = emojis[i % emojis.length];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+            heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+            heart.style.animationDelay = (Math.random() * 10) + 's';
+            container.appendChild(heart);
+        }
+    })();
+
+    // === ELEMEN ===
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const messageBox = document.getElementById('messageDisplay');
+    const audio = document.getElementById('bgMusic');
+    const mainSticker = document.getElementById('mainSticker');
+
+    // === FUNGSI KONFETI ===
+    function fireConfetti() {
+        const colors = ['#ff6b81', '#ffb3c6', '#ffd93d', '#6bcb77', '#4d96ff', '#ff8a5c'];
+        for (let i = 0; i < 50; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = Math.random() * 100 + '%';
+            piece.style.top = '-10px';
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.width = (6 + Math.random() * 10) + 'px';
+            piece.style.height = (6 + Math.random() * 10) + 'px';
+            piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+            piece.style.animationDelay = (Math.random() * 0.8) + 's';
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 5000);
+        }
+    }
+
+    // === PUTAR AUDIO ===
+    function playAudio() {
+        audio.play().catch(() => {
+            document.addEventListener('click', function playOnClick() {
+                audio.play();
+                document.removeEventListener('click', playOnClick);
+            }, { once: true });
+        });
+    }
+
+    // === FUNGSI PINDAH TOMBOL NO ===
+    function moveNoButton() {
+        const maxX = window.innerWidth - btnNo.offsetWidth - 30;
+        const maxY = window.innerHeight - btnNo.offsetHeight - 30;
+        const newX = Math.max(10, Math.floor(Math.random() * maxX));
+        const newY = Math.max(10, Math.floor(Math.random() * maxY));
+        btnNo.style.position = 'fixed';
+        btnNo.style.left = newX + 'px';
+        btnNo.style.top = newY + 'px';
+        btnNo.style.zIndex = '9999';
+        btnNo.style.transition = 'left 0.2s ease, top 0.2s ease';
+    }
+
+    // === TOMBOL YES ===
+    btnYes.addEventListener('click', function() {
+        // Reset posisi No
+        btnNo.style.position = 'relative';
+        btnNo.style.left = '0px';
+        btnNo.style.top = '0px';
+        btnNo.style.zIndex = 'auto';
+
+        // Ubah stiker
+        mainSticker.textContent = '😍';
+        mainSticker.style.animation = 'bounce 0.6s ease 3';
+
+        // Pesan YES dengan stiker
+        messageBox.innerHTML = `
+            <span class="big-emoji">🎉💕</span>
+            <span>Yay! Aku juga suka kamu! 🥰</span>
+            <span style="font-size:1rem; margin-top:4px;">❤️ Let's be together? ❤️</span>
+        `;
+        messageBox.style.background = '#ffdde6';
+        messageBox.style.border = '3px solid #ff6b81';
+
+        // Konfeti
+        fireConfetti();
+
+        // Putar lagu
+        playAudio();
+    });
+
+    // === TOMBOL NO ===
+    btnNo.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // Ubah stiker jadi sedih
+        mainSticker.textContent = '😭';
+        mainSticker.style.animation = 'bounce 0.5s ease 2';
+
+        // Pesan "jangan"
+        messageBox.innerHTML = `
+            <span class="big-emoji">😢</span>
+            <span>Yakinn.....nih Coba lagi! 😤</span>
+            <span style="font-size:1rem; margin-top:4px;">✨ kamu pasti bisa ✨</span>
+        `;
+        messageBox.style.background = '#fce4e4';
+        messageBox.style.border = '3px solid #e07a7a';
+
+        // Kaburkan tombol No
+        moveNoButton();
+
+        // Efek kecil
+        btnNo.style.transform = 'scale(0.85)';
+        setTimeout(() => {
+            btnNo.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    // === KLIK DI LUAR NO ===
+    document.addEventListener('click', function(e) {
+        if (e.target !== btnNo && e.target !== btnYes) {
+            if (btnNo.style.position === 'fixed') {
+                btnNo.style.position = 'relative';
+                btnNo.style.left = '0px';
+                btnNo.style.top = '0px';
+                btnNo.style.zIndex = 'auto';
+                btnNo.style.transition = '0.3s ease';
+            }
+        }
+    });
+
+    // === RESIZE ===
+    window.addEventListener('resize', function() {
+        if (btnNo.style.position === 'fixed') {
+            const maxX = window.innerWidth - btnNo.offsetWidth - 30;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 30;
+            let currentLeft = parseInt(btnNo.style.left) || 0;
+            let currentTop = parseInt(btnNo.style.top) || 0;
+            if (currentLeft > maxX) btnNo.style.left = Math.max(10, maxX) + 'px';
+            if (currentTop > maxY) btnNo.style.top = Math.max(10, maxY) + 'px';
+        }
+    });
+
+    // Inisialisasi posisi No
+    btnNo.style.position = 'relative';
+    btnNo.style.left = '0px';
+    btnNo.style.top = '0px';
+
+    console.log('✨ Proposal siap! ✨');
+</script>
+
+</body>
+</html>
